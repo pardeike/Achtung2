@@ -2,19 +2,20 @@
 
 ## build-quiet.sh
 
-Run `RIMWORLD_MOD_DIR="/absolute/path/to/RimWorld/Mods" ./scripts/build-quiet.sh -c Release`
-to build Achtung for RimWorld 1.7, deploy it, and create the ZIP. The command
-checks that the published 1.6 DLL remains unchanged. Omit `RIMWORLD_MOD_DIR`
-for a local build only. Full output goes to `.builds/build-quiet.log`.
+Run `env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh` for the local Release
+build. It runs the tests in `Tests/`, builds Achtung for RimWorld 1.7, and checks
+that the published 1.6 DLL in `frozen-payload.sha256` remains unchanged. Set
+`RIMWORLD_MOD_DIR="/absolute/path/to/RimWorld/Mods"` to also deploy and create the
+ZIP. The command prints `ok`, or the failed step and the log path. Full output goes
+to `.builds/build.log`.
 
 The build also builds and deploys the matching RimBridge companion. It uses
 the published `RimBridgeServer.Sdk` 2.0.0 package from NuGet.org. No local SDK
 package is required.
 Pass `-p:BuildBridgeTools=false` to omit the companion when packaging a release.
 
-When `RIMWORLD_MOD_DIR` is set in the environment or passed using any normal
-MSBuild property spelling, the script treats the command as a deployment. It
-rejects conflicting values. It refuses to deploy while a RimWorld started from
+`RIMWORLD_MOD_DIR` comes only from the environment. The script rejects it as an
+MSBuild argument. It refuses to deploy while a RimWorld started from
 the target installation is running. A game started from another installation,
 such as an APFS clone, does not block. Stop the affected game before deployment
 and restart it afterwards.

@@ -49,8 +49,8 @@ Achtung declares Multiplayer as an optional `loadAfter` dependency.
 ```bash
 git clone https://github.com/pardeike/Achtung2.git
 cd Achtung2
-env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh -c Release
-./scripts/build-quiet.sh -c Release -p:RIMWORLD_MOD_DIR=/path/to/RimWorld/Mods
+env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh
+RIMWORLD_MOD_DIR=/path/to/RimWorld/Mods ./scripts/build-quiet.sh
 ```
 
 The first command builds without deploying. The second deploys the mod and its

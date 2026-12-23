@@ -11,24 +11,24 @@ Build without deployment, even when your shell normally exports
 `RIMWORLD_MOD_DIR`:
 
 ```bash
-env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh -c Release
+env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh
 ```
 
 Deploy to a stopped RimWorld installation:
 
 ```bash
-./scripts/build-quiet.sh -c Release \
-  -p:RIMWORLD_MOD_DIR="/path/to/RimWorld/RimWorldMac.app/Mods"
+RIMWORLD_MOD_DIR="/path/to/RimWorld/Mods" ./scripts/build-quiet.sh
 ```
 
 The main project builds `1.7/Assemblies/Achtung.dll`. It preserves the
 published `1.6/Assemblies/Achtung.dll`. The build also builds the matching
 RimBridge companion by default.
 
-The deploy guard rejects an invalid UserData alias and serializes destructive
+The deploy guard rejects the `RimWorldMac.app/Mods` path of a RimWorld 1.7
+installation and an invalid UserData alias. It serializes destructive
 copies to a physical Mods directory across repository clones and worktrees.
 Both `scripts/build-quiet.sh` and the locked deploy path refuse a deploy while
-RimWorld is running. Stop the game before deploying.
+a game from the target installation is running. Stop that game before deploying.
 
 Companion DLL changes are not hot-reloaded. Restart RimWorld after every deploy
 that changes either DLL, then reconnect and rediscover tools. Do not use or edit
