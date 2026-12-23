@@ -6,7 +6,6 @@
 *.user
 *.userosscache
 *.sln.docstates
-.DS_Store
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -167,9 +166,6 @@ csx/
 ecf/
 rcf/
 
-# Microsoft Azure ApplicationInsights config file
-ApplicationInsights.config
-
 # Windows Store app package directory
 AppPackages/
 BundleArtifacts/
@@ -244,5 +240,18 @@ ModelManifest.xml
 
 # FAKE - F# Make
 .fake/
-/Source/AchtungMod.reloaded
+
+# macOS
+.DS_Store
+._*
+
+# Python
 __pycache__/
+
+# Local build and tool output
+.build/
+.runs/
+dist/
+
+# Only this repository
+/Source/AchtungMod.reloaded
